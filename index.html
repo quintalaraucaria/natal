@@ -743,7 +743,7 @@ function msg(k,q,pers,trocas){
   const ds=trocas.reduce((t,x)=>t+x.d,0);
   const extra=pers.reduce((t,p)=>t+PERS[p],0)+ds;
   let v="";
-  if(trocas.length) v+=`\nTroca de sabor:${trocas.map(x=>`\n• ${x.de} → ${x.para}${x.d?` (+${brl(x.d)})`:" (sem custo)"}`).join("")}`;
+  if(trocas.length) v+=`\n${trocas.length>1?"Azeites e balsâmicos escolhidos":"Sabor escolhido"}:${trocas.map(x=>`\n• *${x.para}*${x.de!==x.para?` (no lugar de ${x.de}${x.d?`, +${brl(x.d)}`:", sem custo"})`:""}`).join("")}`;
   if(k.preco){
     v+=`\nValor unitário: ${brl(k.preco)}`;
     if(pers.length) v+=`\nPersonalização: ${pers.map(p=>`${p} (+${brl(PERS[p])})`).join(", ")}`;
@@ -805,7 +805,7 @@ function card(k){
   const sync=()=>{
     const q=Math.max(1,parseInt(input.value)||1); input.value=q;
     const ok=q>=5; persBox.hidden=!ok; hint.hidden=ok;
-    const trocas=sels.filter(s=>s.value!==s.dataset.base).map(s=>({de:rotulo(SAB[s.dataset.base]),para:rotulo(SAB[s.value]),d:difTroca(s.dataset.base,s.value,+s.dataset.vol)}));
+    const trocas=sels.map(s=>({de:rotulo(SAB[s.dataset.base]),para:rotulo(SAB[s.value]),d:difTroca(s.dataset.base,s.value,+s.dataset.vol)}));
     const ds=trocas.reduce((t,x)=>t+x.d,0);
     a.href=wa(msg(k,q,ok?[...pers]:[],trocas));
     const sel=ok?[...pers]:[]; const pe=sel.reduce((t,p)=>t+PERS[p],0); const extra=pe+ds;
