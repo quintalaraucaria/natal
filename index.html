@@ -710,10 +710,12 @@ const PRONTOS = [
     ] }
 ];
 const TOTAL_VAGAS = 0; /* mostra só os kits prontos, sem vagas "em breve" */
-const KITS = [...PRONTOS].sort((a,b)=>(a.preco??1e9)-(b.preco??1e9))
+/* Kits de azeite (nome com "Azeite") vêm primeiro; dentro de cada grupo, do mais barato ao mais caro. */
+const ehAzeite = k => /azeite/i.test(k.nome||"");
+const KITS = [...PRONTOS].sort((a,b)=>(ehAzeite(b)-ehAzeite(a)) || ((a.preco??1e9)-(b.preco??1e9)))
   .concat(Array.from({length:Math.max(0,TOTAL_VAGAS-PRONTOS.length)},()=>({nome:"",preco:null,fotoAberta:"",fotoFechada:"",itens:[]})))
   .map(k=>({...k}));
-/* Numeração sequencial por preço: Nº 01 é o mais barato. */
+/* Numeração sequencial na ordem da tela. */
 KITS.forEach((k,i)=>k.num=String(i+1).padStart(2,"0"));
 KITS.forEach(k=>{k.id=`kit-${k.num}`; k.nome=k.nome||`Kit ${k.num}`;});
 
